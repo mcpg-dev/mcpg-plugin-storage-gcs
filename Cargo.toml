@@ -1,6 +1,6 @@
 [package]
 name = "mcpg-plugin-storage-gcs"
-version = "0.1.11"
+version = "0.1.12"
 license = "Apache-2.0"
 edition = "2024"
 description = "Google Cloud Storage plugin for MCPG (dev.mcpg.storage.gcs) — the gcs_objects watch strategy: each object created, modified or deleted under a bucket prefix as an MCP Event, from a listing or from the bucket's Pub/Sub notifications."
@@ -22,8 +22,8 @@ static-firstparty = []
 integration-tests = []
 
 [dependencies]
-mcpg-plugin-protocol = { git = "https://github.com/mcpg-dev/mcpg-plugin-protocol", tag = "v0.1.0-rc.22", version = "=0.1.0-rc.22" }
-mcpg-plugin-sdk = { git = "https://github.com/mcpg-dev/mcpg-plugin-sdk", tag = "v0.1.0-rc.29", version = "=0.1.0-rc.29", features = ["static-firstparty"] }
+mcpg-plugin-protocol = { git = "https://github.com/mcpg-dev/mcpg-plugin-protocol", tag = "v0.1.0-rc.24", version = "=0.1.0-rc.24" }
+mcpg-plugin-sdk = { git = "https://github.com/mcpg-dev/mcpg-plugin-sdk", tag = "v0.1.0-rc.31", version = "=0.1.0-rc.31", features = ["static-firstparty"] }
 # Cloud Storage over its JSON API and Pub/Sub over gRPC (yoshidan/
 # google-cloud-rust, the family the BigQuery backend uses): rustls TLS,
 # service-account, authorized-user, metadata-server and external-account
@@ -53,6 +53,7 @@ tracing-subscriber = "0.3"
 # server, and a service account key made for the run, whose signed grant
 # the suite checks.
 base64 = "0.23"
-rsa = { version = "0.9", features = ["sha2"] }
+rand = "0.10"
+rsa = { version = "0.10", features = ["pkcs1v15"] }
 url = "2"
 wiremock = "0.6"
